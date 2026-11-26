@@ -3,7 +3,7 @@ extends Node3D
 ## Simple third-person orbit camera.
 ## The rig node sits on the target and is rotated (yaw / pitch); the Camera3D is a
 ## child pushed back along local +Z by `distance`.
-##   Right mouse drag or Q / E : orbit        Mouse wheel : zoom
+##   Right mouse drag or Z / X : orbit        Mouse wheel : zoom
 
 @export var target: Node3D
 @export var distance := 8.5

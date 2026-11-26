@@ -4,7 +4,7 @@ extends CharacterBody3D
 ##
 ## - Camera-relative WASD movement, Shift to run, Space to jump.
 ## - The animation follows the state: idle / walk / run / jump / fall.
-## - F plays "wave", G plays "dance"; petting an animal plays "cheer".
+## - 1 plays "wave", 2 plays "dance"; petting an animal plays "cheer".
 ## - Press C to swap the character model at runtime (all 8 share one skeleton and
 ##   the same clip names, so the code never changes).
 

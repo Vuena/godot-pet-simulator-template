@@ -12,11 +12,13 @@ const ACTIONS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"run": [KEY_SHIFT],
 	"jump": [KEY_SPACE],
-	"emote_wave": [KEY_F],
-	"emote_dance": [KEY_G],
+	"interact": [KEY_E],
+	"emote_wave": [KEY_1],
+	"emote_dance": [KEY_2],
 	"next_character": [KEY_C],
-	"camera_left": [KEY_Q],
-	"camera_right": [KEY_E],
+	"camera_left": [KEY_Z],
+	"camera_right": [KEY_X],
+	"toggle_help": [KEY_H],
 }
 
 

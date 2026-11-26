@@ -1,7 +1,7 @@
 class_name Garden
 extends Node3D
-## Builds the snowy garden entirely from code: sky and light, a checkerboard
-## snow lawn, a cross path, a fence (which is also the invisible wall), falling
+## Builds the snowy garden entirely from code: sky and light, a soft snow
+## lawn, a cross path, a fence (which is also the invisible wall), falling
 ## snow, presents and the CC0 props. Edit the PROPS table to rearrange it.
 
 const HALF_SIZE := 14.0  # the garden is 28 x 28 m
@@ -38,7 +38,7 @@ const PROPS := [
 	["snowman", 8.0, 6.0, 215, 1.2, 0.55], ["igloo", -9.0, -6.5, 35, 1.0, 1.9],
 	["sled", 6.5, -6.0, 25, 1.6, -1.0], ["sled", -7.0, 6.5, -30, 1.6, -1.0],
 	# candy canes along the paths
-	["candy_cane", 1.5, -6.0, 0, 1.0, 0.0], ["candy_cane", -1.5, 6.0, 180, 1.0, 0.0],
+	["candy_cane", 1.5, -6.0, 0, 1.0, 0.0], ["candy_cane", -1.6, 10.5, 180, 1.0, 0.0],
 	["candy_cane", 6.0, 1.5, 90, 1.0, 0.0], ["candy_cane", -6.0, -1.5, -90, 1.0, 0.0],
 	# presents
 	["present_red", 3.5, 4.5, 20, 0.8, 0.0], ["present_blue", 4.3, 5.0, 70, 0.8, 0.0],
@@ -99,18 +99,24 @@ func _build_environment() -> void:
 
 # --- ground ------------------------------------------------------------------
 func _build_ground() -> void:
-	# Snow: a 2x2 pixel checker texture repeated over the plane = 1 m tiles.
-	var image := Image.create_empty(2, 2, false, Image.FORMAT_RGBA8)
-	var light := Color("eef4fb")
-	var dark := Color("dde8f4")
-	image.set_pixel(0, 0, light)
-	image.set_pixel(1, 1, light)
-	image.set_pixel(1, 0, dark)
-	image.set_pixel(0, 1, dark)
+	# Snow: soft, seamless noise between two whites, so the ground has some texture
+	# without looking like a grid. NoiseTexture2D is generated on a thread at start.
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = 0.012
+	noise.fractal_octaves = 3
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color("dfe9f5"))
+	ramp.set_color(1, Color("f7fbff"))
+	var texture := NoiseTexture2D.new()
+	texture.width = 256
+	texture.height = 256
+	texture.seamless = true
+	texture.noise = noise
+	texture.color_ramp = ramp
 	var material := StandardMaterial3D.new()
-	material.albedo_texture = ImageTexture.create_from_image(image)
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	material.uv1_scale = Vector3(40.0, 40.0, 1.0)
+	material.albedo_texture = texture
+	material.uv1_scale = Vector3(10.0, 10.0, 1.0)
 	material.roughness = 1.0
 
 	var lawn := MeshInstance3D.new()
@@ -131,7 +137,7 @@ func _build_ground() -> void:
 	add_child(body)
 
 	# Trampled cross path, slightly raised so it never z-fights with the snow.
-	var path_material := _flat_material(Color("9fb2c8"))
+	var path_material := _flat_material(Color("b9c8da"))
 	_add_box_mesh(Vector3(28.0, 0.06, 2.4), Vector3(0.0, 0.03, 0.0), path_material)
 	_add_box_mesh(Vector3(2.4, 0.06, 28.0), Vector3(0.0, 0.03, 0.0), path_material)
 

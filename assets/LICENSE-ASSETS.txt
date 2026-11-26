@@ -1,7 +1,7 @@
 Assets in this folder: CC0 1.0 Universal (public domain dedication)
 ====================================================================
 
-Everything in assets/ (the .glb models with their embedded animations and textures, and the .png
+Everything in assets/ except assets/fonts/ (the .glb models with their embedded animations and textures, and the .png
 textures Godot extracted from them) is my own work and is dedicated to the public domain under
 CC0 1.0 Universal. You can copy, modify, distribute and use it for anything, including commercial
 use, without asking permission and without attribution.
@@ -14,14 +14,19 @@ same author as "Vuena" on itch.io and GitHub.)
 
 Where each file comes from (all from free CC0 downloads, nothing from a paid pack)
 ----------------------------------------------------------------------------------
-All files were taken unchanged from the free download
-  https://vuena.itch.io/vuena-free-mega-starter  (68 CC0 assets, its LICENSE.txt is CC0 1.0)
+The models were taken unchanged from the free downloads
+  https://vuena.itch.io/vuena-free-mega-starter  (its LICENSE.txt is CC0 1.0)
+  https://vuena.itch.io/blocky-pets-free         (the pets, newer v4 build of the same three animals)
 
 characters/  8 Free Blocky Characters v1.3 (hero, knight, wizard, pirate, astronaut, robot, zombie, princess)
              from the free sample of "48 Rigged Characters"
-pets/        Cute Pets & Wildlife FREE sample: cat, fox, owl (12 clips each, mobile LOD included)
+pets/        Cute Pets & Wildlife FREE sample v4: cat, fox, owl (13 clips each incl. eat and sleep,
+             mobile LOD included), https://vuena.itch.io/blocky-pets-free
 props/       Blocky Winter & Christmas free sampler: snowy pine, decorated tree, lantern post, snowman,
              igloo, sled, candy cane, red and blue present
+
+fonts/       Fredoka Bold by The Fredoka Project Authors. NOT CC0: it is under the SIL Open Font
+             License 1.1, see fonts/OFL.txt. Free to use and ship in games.
 
 (Godot imports the .glb files and extracts their embedded textures as the .png files you see next to them.)
 
