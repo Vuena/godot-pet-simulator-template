@@ -9,8 +9,7 @@ use, without asking permission and without attribution.
   Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
   Summary:         https://creativecommons.org/publicdomain/zero/1.0/
 
-(The original download archives name the studio "Popyca" in their LICENSE.txt files. That is the
-same author as "Vuena" on itch.io and GitHub.)
+(The assets are published by Vuena on itch.io and GitHub.)
 
 Where each file comes from (all from free CC0 downloads, nothing from a paid pack)
 ----------------------------------------------------------------------------------
